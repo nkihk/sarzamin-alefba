@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#7657d5">
+<title>سرزمین الفبای فارسی</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
+:root{--purple:#7657d5;--pink:#ff78a8;--yellow:#ffd45e;--ink:#30264b;--bg:#f7f3ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f3ff,#fff4f7);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);min-height:100vh}
+header{background:linear-gradient(120deg,#7657d5,#a477e8);color:white;text-align:center;padding:22px 14px 26px;border-radius:0 0 30px 30px;box-shadow:0 8px 24px #7657d533}
+h1{font-size:clamp(25px,6vw,36px);margin:0 0 6px}.subtitle{font-size:14px;opacity:.95}.student{display:inline-block;margin-top:12px;padding:8px 14px;background:#ffffff25;border:1px solid #ffffff55;border-radius:18px;font-size:13px}
+main{max-width:760px;margin:18px auto;padding:0 14px 32px}.stats{display:flex;gap:10px;margin:14px 0}.pill{flex:1;background:white;border-radius:16px;padding:11px;text-align:center;box-shadow:0 4px 15px #30264b0d;font-weight:700}.pill span{display:block;color:var(--purple);font-size:20px}
+h2{font-size:20px;margin:20px 4px 12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mode{border:0;border-radius:20px;padding:18px 12px;background:white;box-shadow:0 6px 18px #30264b12;text-align:center;color:var(--ink);font:inherit;font-weight:800;font-size:16px;cursor:pointer;min-height:116px}.mode b{display:block;font-size:32px;margin-bottom:6px}.mode:active,.btn:active{transform:scale(.98)}
+.panel{display:none;background:white;border-radius:24px;padding:20px;margin-top:16px;box-shadow:0 8px 24px #30264b12}.panel.active{display:block}.question{font-size:21px;font-weight:800;text-align:center;margin:8px 0 18px}.bigletter{font-size:64px;color:var(--purple);text-align:center;font-weight:800;margin:4px}
+input{width:100%;padding:14px;border:2px solid #e8e0fa;border-radius:14px;font:inherit;font-size:18px;text-align:center;outline:none}input:focus{border-color:var(--purple)}
+.btn{border:0;border-radius:14px;padding:13px 18px;background:var(--purple);color:white;font:inherit;font-weight:800;cursor:pointer;margin-top:12px;width:100%;font-size:16px}.btn.secondary{background:#f0ebff;color:var(--purple)}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{border:2px solid #eee7fb;background:#fff;border-radius:14px;padding:14px 8px;font:inherit;font-weight:700;font-size:18px;color:var(--ink);cursor:pointer}.choice.correct{background:#e4f8e9;border-color:#56bd75}.choice.wrong{background:#fff0f1;border-color:#ed8290}
+.feedback{text-align:center;font-weight:700;min-height:28px;margin-top:12px}.alphabet{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.letter{border:0;background:#f1ecff;color:#5d43b0;border-radius:10px;padding:10px 0;font:inherit;font-size:22px;font-weight:800}.letter.done{background:#dff6e7;color:#278449}
+.row{display:flex;gap:8px}.row .btn{flex:1}.small{font-size:13px;color:#82799a;text-align:center;margin-top:14px}
+footer{text-align:center;color:#8b82a0;font-size:12px;padding:10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>🌟 سرزمین الفبای فارسی 🌟</h1>
+<div class="subtitle">بازی کن، یاد بگیر، ستاره جمع کن!</div>
+<div class="student">ویژه آرنیکا موسوی | کلاس ۱/۲ | خانم عیسی‌زاده</div>
+</header>
+<main>
+<div class="stats"><div class="pill">⭐ امتیاز<span id="score">۰</span></div><div class="pill">🎯 مرحله<span id="level">۱</span></div><div class="pill">❤️ جان<span id="lives">۳</span></div></div>
+<h2>یک بازی انتخاب کن</h2>
+<div class="grid">
+<button class="mode" onclick="start('guess')"><b>🧠</b>حدس کلمه</button>
+<button class="mode" onclick="start('find')"><b>🔎</b>پیدا کردن حرف</button>
+<button class="mode" onclick="start('name')"><b>✍️</b>اسم و فامیل</button>
+<button class="mode" onclick="start('learn')"><b>🔤</b>تمرین الفبا</button>
+</div>
+<section id="panel" class="panel">
+<div class="row"><button class="btn secondary" onclick="home()">🏠 خانه</button><button class="btn secondary" onclick="next()">سؤال بعدی ⬅️</button></div>
+<div id="game"></div>
+<div id="feedback" class="feedback"></div>
+</section>
+<div class="small">این بازی برای تمرین شیرین حروف فارسی ساخته شده است 💜</div>
+</main>
+<footer>سرزمین الفبای فارسی • نسخه قابل اجرا روی موبایل</footer>
+<script>
+const letters=['ا','ب','پ','ت','ث','ج','چ','ح','خ','د','ذ','ر','ز','ژ','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ک','گ','ل','م','ن','و','ه','ی'];
+const words=[['آب','ا'],['بابا','ب'],['پروانه','پ'],['توپ','ت'],['جوجه','ج'],['چتر','چ'],['خرس','خ'],['دریا','د'],['سیب','س'],['شیر','ش'],['فیل','ف'],['قلم','ق'],['کتاب','ک'],['گل','گ'],['ماه','م'],['نان','ن'],['هواپیما','ه']];
+const rounds=[['اسم','آرزو'],['فامیل','موسوی'],['شهر','مشهد'],['حیوان','میمون'],['غذا','ماکارونی'],['میوه','موز']];
+let score=0,level=1,lives=3,mode='guess',idx=0,current=null;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function update(){document.getElementById('score').textContent=fa(score);document.getElementById('level').textContent=fa(level);document.getElementById('lives').textContent=fa(lives)}
+function start(m){mode=m;idx=0;document.getElementById('panel').classList.add('active');document.getElementById('feedback').textContent='';render()}
+function home(){document.getElementById('panel').classList.remove('active')}
+function next(){idx++;render()}
+function win(msg='آفرین! جواب درست بود 🎉'){score+=10;level=Math.floor(score/50)+1;update();document.getElementById('feedback').textContent=msg}
+function lose(msg='یک بار دیگر تلاش کن 🌷'){lives=Math.max(0,lives-1);update();document.getElementById('feedback').textContent=msg;if(!lives)document.getElementById('feedback').textContent='جان‌ها تمام شد؛ از خانه دوباره شروع کن 💜'}
+function render(){
+ const g=document.getElementById('game');document.getElementById('feedback').textContent='';
+ if(mode==='guess'){current=words[idx%words.length];let opts=[current[0],...words.filter(x=>x[0]!==current[0]).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[0])].sort(()=>Math.random()-.5);
+ g.innerHTML=`<div class="question">کدام کلمه با این حرف شروع می‌شود؟</div><div class="bigletter">${current[1]}</div><div class="choices">${opts.map(o=>`<button class="choice" onclick="answer(this,'${o.replace(/'/g,"\\'")}','${current[0].replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>`}
+ if(mode==='find'){current=letters[idx%letters.length];let opts=[current,...letters.filter(x=>x!==current).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ g.innerHTML=`<div class="question">حرف «${current}» را پیدا کن</div><div class="choices">${opts.map(o=>`<button class="choice" onclick="answer(this,'${o}','${current}')">${o}</button>`).join('')}</div>`}
+ if(mode==='name'){current='م';g.innerHTML=`<div class="question">با حرف «م» یک ${rounds[idx%rounds.length][0]} بنویس.</div><input id="entry" placeholder="جوابت را اینجا بنویس"><button class="btn" onclick="checkText()">بررسی جواب</button><div class="small">نمونه: ${rounds[idx%rounds.length][1]}</div>`}
+ if(mode==='learn'){g.innerHTML=`<div class="question">روی هر حرف بزن و صدایش را تمرین کن</div><div class="alphabet">${letters.map((l,i)=>`<button class="letter" onclick="say('${l}')">${l}</button>`).join('')}</div><div class="small">همه ۳۲ حرف الفبای فارسی</div>`}
+}
+function answer(el,a,b){if(a===b){el.classList.add('correct');win()}else{el.classList.add('wrong');lose('اشکالی ندارد؛ دوباره تمرین می‌کنیم 😊')}}
+function checkText(){let v=document.getElementById('entry').value.trim();if(v.startsWith('م'))win('آفرین! کلمه‌ات با م شروع می‌شود 🌟');else lose('کلمه باید با «م» شروع شود.')}
+function say(l){if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(l);u.lang='fa-IR';speechSynthesis.speak(u)}document.getElementById('feedback').textContent='این حرف: '+l+' 💜'}
+update();
+if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>

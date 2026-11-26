@@ -1,0 +1,11 @@
+{
+  "name": "سرزمین الفبای فارسی",
+  "short_name": "الفبای فارسی",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f3ff",
+  "theme_color": "#7657d5",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": []
+}
